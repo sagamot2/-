@@ -1,0 +1,163 @@
+:root {
+    --text-main: #2f3542;
+    --text-sub: #57606f;
+    --btn-yes: rgba(255, 71, 87, 0.9);
+    --btn-yes-hover: rgba(255, 107, 129, 1);
+    --btn-no: rgba(255, 255, 255, 0.4);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Prompt', sans-serif;
+    /* พื้นหลังไล่สีหวานๆ เคลื่อนไหวได้ */
+    background: linear-gradient(-45deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    padding: 20px;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none; 
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* วงกลมแสงละมุนๆ ด้านหลังการ์ดกระจก */
+.circle-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    z-index: 0;
+    opacity: 0.6;
+}
+.blob-1 {
+    width: 300px; height: 300px;
+    background: #ff9a9e;
+    top: -50px; left: -50px;
+}
+.blob-2 {
+    width: 350px; height: 350px;
+    background: #a1c4fd;
+    bottom: -100px; right: -50px;
+}
+
+/* สไตล์ Glassmorphism */
+.glass-card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1), 
+                inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.container {
+    padding: 40px 30px;
+    border-radius: 30px;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    position: relative;
+    z-index: 10;
+}
+
+.gif-container {
+    margin-bottom: 20px;
+}
+
+.gif-container img {
+    width: 160px;
+    border-radius: 20px;
+    pointer-events: none;
+}
+
+h1 {
+    color: var(--text-main);
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 4px rgba(255,255,255,0.5);
+}
+
+p {
+    color: var(--text-sub);
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+.btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    position: relative;
+    min-height: 50px;
+}
+
+button {
+    font-family: 'Prompt', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 24px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.btn-yes {
+    background-color: var(--btn-yes);
+    color: white;
+    box-shadow: 0 8px 15px rgba(255, 71, 87, 0.3);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    animation: pulse 1.5s infinite;
+}
+
+.btn-yes:hover, .btn-yes:active {
+    background-color: var(--btn-yes-hover);
+    transform: scale(1.05);
+}
+
+.btn-no {
+    background-color: var(--btn-no);
+    color: var(--text-main);
+    position: relative;
+    transition: all 0.2s ease-out;
+    z-index: 999;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 8px 15px rgba(255, 71, 87, 0.3); }
+    50% { transform: scale(1.05); box-shadow: 0 12px 20px rgba(255, 71, 87, 0.5); }
+    100% { transform: scale(1); box-shadow: 0 8px 15px rgba(255, 71, 87, 0.3); }
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #f00;
+    animation: fall linear forwards;
+    z-index: 100;
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh) rotate(360deg); }
+}
